@@ -1,0 +1,70 @@
+.wrapper{
+	height: 150px;
+	width: 150px;
+}
+
+.container{
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	perspective: 800px;
+	perspective-origin: 50% 50%;
+}
+
+.image-box{
+	width: 150px;
+	height: 150px;
+	transform-style: preserve-3d;
+	position: relative;
+	animation: spin 18s linear infinite;
+	transform-origin: 50% 50%;
+}
+
+	    @keyframes spin{
+	      100%{
+	        transform: rotateY(360deg);
+	      }
+	    }
+
+	    .image-box div{
+	      background-color: yellow;
+	      height: 150px;
+	      width: 150px;
+	      position: absolute;
+	      backface-visibility: hidden;
+	      right: 100px;
+	      top: 0;
+	      left: 0;
+	      bottom: 0;
+	    }
+
+	    img{
+	      height: 150px;
+	      width: 100%;
+	    }
+
+	    .front{
+	      transform: translateZ(0px);
+	    }
+
+	    .right{
+	      transform: rotateY(-270deg) translateX(150px);
+	      transform-origin: 100% 0;
+	    }
+
+	    .back{
+	      transform: translateZ(-150px) rotateY(180deg);
+	    }
+
+	    .left{
+	      transform: rotateY(270deg) translateX(-150px);
+	      transform-origin: 0 50%;
+	    }
+
+.close {
+  cursor: pointer;
+  position: absolute;
+  top: 0%;
+  right: 0%;
+}

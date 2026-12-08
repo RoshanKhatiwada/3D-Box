@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>3D Image Box</title>
+	<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+	<div class="wrapper">
+		<div class="container">
+			<span class="close" style="font-size: 36px; color: black;">&times;</span>
+			<div class="image-box">
+				<div class="front">
+					<img src="Images/Profile.jpg">
+				</div>
+				<div class="right">
+					<img src="Images/Rosu.jpg">
+				</div>
+				<div class="back">
+					<img src="Images/dharan.jpg">
+				</div>
+				<div class="left">
+					<img src="Images/third.jpg">
+				</div>
+			</div>
+		</div>
+	</div>
+	<script>
+		var closebtns = document.getElementsByClassName("close");
+		var i;
+
+		for (i = 0; i < closebtns.length; i++) {
+		  closebtns[i].addEventListener("click", function() {
+		    this.parentElement.style.display = 'none';
+		  });
+		}
+	</script>
+</body>
+</html>
