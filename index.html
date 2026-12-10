@@ -1,14 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
       content="An interactive four-sided 3D photo gallery made with CSS and JavaScript."
-    >
+    />
     <title>Orbit — 3D Image Gallery</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -26,13 +26,13 @@
           <p class="eyebrow"><span></span> EXPERIMENT 01 / DIGITAL GALLERY</p>
           <h1>Images in <em>motion.</em></h1>
           <p class="intro-copy">
-            Four photographs. One rotating canvas. Explore a different perspective with a fully
-            interactive 3D gallery.
+            Four photographs. One rotating canvas. Explore a different
+            perspective with a fully interactive 3D gallery.
           </p>
         </div>
         <div class="intro-index">
           <strong>04</strong>
-          <span>IMAGE FACES<br>360° OF MOTION</span>
+          <span>IMAGE FACES<br />360° OF MOTION</span>
         </div>
       </section>
       <div class="workspace">
@@ -49,7 +49,9 @@
               type="button"
               aria-label="Expand viewer"
               title="Expand viewer"
-            >⛶</button>
+            >
+              ⛶
+            </button>
           </div>
           <div
             class="stage"
@@ -67,38 +69,39 @@
                 <div class="face front art-0">
                   <span class="art-number">01</span>
                   <span class="art-title">FORM / 01</span>
-                  <img alt="Photo 1" hidden>
+                  <img alt="Photo 1" hidden />
                 </div>
                 <div class="face right art-1">
                   <span class="art-number">02</span>
                   <span class="art-title">FORM / 02</span>
-                  <img alt="Photo 2" hidden>
+                  <img alt="Photo 2" hidden />
                 </div>
                 <div class="face back art-2">
                   <span class="art-number">03</span>
                   <span class="art-title">FORM / 03</span>
-                  <img alt="Photo 3" hidden>
+                  <img alt="Photo 3" hidden />
                 </div>
                 <div class="face left art-3">
                   <span class="art-number">04</span>
                   <span class="art-title">FORM / 04</span>
-                  <img alt="Photo 4" hidden>
+                  <img alt="Photo 4" hidden />
                 </div>
                 <div class="face top art-4">
                   <span class="art-number">05</span>
                   <span class="art-title">FORM / 05</span>
-                  <img alt="Photo 5" hidden>
+                  <img alt="Photo 5" hidden />
                 </div>
                 <div class="face bottom art-5">
                   <span class="art-number">06</span>
                   <span class="art-title">FORM / 06</span>
-                  <img alt="Photo 6" hidden>
+                  <img alt="Photo 6" hidden />
                 </div>
               </div>
             </div>
             <div class="stage-shadow"></div>
             <div class="stage-hint">
-              <span>↔</span> DRAG TO ROTATE <span class="hint-divider"></span> ← → KEYS
+              <span>↔</span> DRAG TO ROTATE <span class="hint-divider"></span> ←
+              → KEYS
             </div>
           </div>
           <div class="viewer-foot">
@@ -107,7 +110,12 @@
               <strong id="faceLabel">01 / 04</strong>
             </div>
             <div class="rotate-buttons">
-              <button type="button" id="prev" aria-label="Previous face" title="Previous face">
+              <button
+                type="button"
+                id="prev"
+                aria-label="Previous face"
+                title="Previous face"
+              >
                 ←
               </button>
               <button
@@ -115,12 +123,21 @@
                 id="play"
                 aria-label="Pause rotation"
                 title="Play or pause rotation"
-              >Ⅱ</button>
-              <button type="button" id="next" aria-label="Next face" title="Next face">
+              >
+                Ⅱ
+              </button>
+              <button
+                type="button"
+                id="next"
+                aria-label="Next face"
+                title="Next face"
+              >
                 →
               </button>
             </div>
-            <button id="reset" type="button" class="reset">↺ <span>Reset view</span></button>
+            <button id="reset" type="button" class="reset">
+              ↺ <span>Reset view</span>
+            </button>
           </div>
         </section>
         <aside class="panel">
@@ -130,24 +147,60 @@
             <p>Choose a face to bring it into view.</p>
           </div>
           <div class="thumbs" id="thumbs">
-            <button type="button" class="thumb active" data-index="0" aria-pressed="true">
-              <span class="thumb-art art-0"><img alt="" hidden><span>01</span></span>
-              <span class="thumb-info"><strong>Front</strong><small>Profile.jpg</small></span>
+            <button
+              type="button"
+              class="thumb active"
+              data-index="0"
+              aria-pressed="true"
+            >
+              <span class="thumb-art art-0"
+                ><img alt="" hidden /><span>01</span></span
+              >
+              <span class="thumb-info"
+                ><strong>Front</strong><small>Profile.jpg</small></span
+              >
               <span class="thumb-arrow">↗</span>
             </button>
-            <button type="button" class="thumb" data-index="1" aria-pressed="false">
-              <span class="thumb-art art-1"><img alt="" hidden><span>02</span></span>
-              <span class="thumb-info"><strong>Right</strong><small>Rosu.jpg</small></span>
+            <button
+              type="button"
+              class="thumb"
+              data-index="1"
+              aria-pressed="false"
+            >
+              <span class="thumb-art art-1"
+                ><img alt="" hidden /><span>02</span></span
+              >
+              <span class="thumb-info"
+                ><strong>Right</strong><small>Rosu.jpg</small></span
+              >
               <span class="thumb-arrow">↗</span>
             </button>
-            <button type="button" class="thumb" data-index="2" aria-pressed="false">
-              <span class="thumb-art art-2"><img alt="" hidden><span>03</span></span>
-              <span class="thumb-info"><strong>Back</strong><small>dharan.jpg</small></span>
+            <button
+              type="button"
+              class="thumb"
+              data-index="2"
+              aria-pressed="false"
+            >
+              <span class="thumb-art art-2"
+                ><img alt="" hidden /><span>03</span></span
+              >
+              <span class="thumb-info"
+                ><strong>Back</strong><small>dharan.jpg</small></span
+              >
               <span class="thumb-arrow">↗</span>
             </button>
-            <button type="button" class="thumb" data-index="3" aria-pressed="false">
-              <span class="thumb-art art-3"><img alt="" hidden><span>04</span></span>
-              <span class="thumb-info"><strong>Left</strong><small>third.jpg</small></span>
+            <button
+              type="button"
+              class="thumb"
+              data-index="3"
+              aria-pressed="false"
+            >
+              <span class="thumb-art art-3"
+                ><img alt="" hidden /><span>04</span></span
+              >
+              <span class="thumb-info"
+                ><strong>Left</strong><small>third.jpg</small></span
+              >
               <span class="thumb-arrow">↗</span>
             </button>
           </div>
@@ -159,23 +212,41 @@
               accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
               multiple
               class="visually-hidden"
-            >
-            <button type="button" id="restore" class="text-button">Restore originals</button>
+            />
+            <button type="button" id="restore" class="text-button">
+              Restore originals
+            </button>
           </div>
-          <p class="note" id="imageStatus" role="status">Loading original images…</p>
+          <p class="note" id="imageStatus" role="status">
+            Loading original images…
+          </p>
           <div class="settings">
             <p class="eyebrow">02 / MOTION</p>
             <div class="setting-row">
               <label for="speed">Rotation speed</label>
               <output id="speedValue" for="speed">1×</output>
             </div>
-            <input id="speed" type="range" min="0.25" max="2" step="0.25" value="1">
+            <input
+              id="speed"
+              type="range"
+              min="0.25"
+              max="2"
+              step="0.25"
+              value="1"
+            />
             <div class="range-labels"><span>Slow</span><span>Fast</span></div>
             <div class="setting-row tilt-row">
               <label for="tilt">Viewing tilt</label>
               <output id="tiltValue" for="tilt">12°</output>
             </div>
-            <input id="tilt" type="range" min="-35" max="35" step="1" value="12">
+            <input
+              id="tilt"
+              type="range"
+              min="-35"
+              max="35"
+              step="1"
+              value="12"
+            />
             <div class="range-labels"><span>Below</span><span>Above</span></div>
           </div>
         </aside>
