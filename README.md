@@ -2,7 +2,7 @@
 
 An interactive four-photo gallery built with HTML, CSS 3D transforms and vanilla JavaScript. Orbit modernises a rotating image box into a responsive studio interface.
 
-[Visit Orbit] https://roshankhatiwada.github.io/Orbit/
+[Visit Orbit](https://roshankhatiwada.github.io/Orbit/)
 ## Features
 - Automatic 360° rotation with play/pause and adjustable speed
 - Drag-to-rotate, keyboard navigation and individual face selection
