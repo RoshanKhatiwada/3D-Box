@@ -6,8 +6,19 @@ const stage = $('stage');
 const viewer = document.querySelector('.viewer');
 const cards = [...document.querySelectorAll('.thumb')];
 const faces = [...cube.querySelectorAll('.face:not(.cap)')];
-const originals = ['Profile.jpg', 'Rosu.jpg', 'dharan.jpg', 'third.jpg'];
-const names = ['Front', 'Right', 'Back', 'Left'];
+const originals = [
+    'Profile.jpg',
+    'Rosu.jpg',
+    'dharan.jpg',
+    'third.jpg',
+    'top.jpg',
+    'bottom.jpg'
+];
+
+const names = [
+    'Front', 'Right', 'Back',
+    'Left', 'Top', 'Bottom'
+];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let playing = !reduced;
