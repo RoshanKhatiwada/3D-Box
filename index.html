@@ -1,38 +1,182 @@
 <!DOCTYPE html>
-<html>
-<head>
-	<title>3D Image Box</title>
-	<link rel="stylesheet" type="text/css" href="style.css">
-</head>
-<body>
-	<div class="wrapper">
-		<div class="container">
-			<span class="close" style="font-size: 36px; color: black;">&times;</span>
-			<div class="image-box">
-				<div class="front">
-					<img src="Images/Profile.jpg">
-				</div>
-				<div class="right">
-					<img src="Images/Rosu.jpg">
-				</div>
-				<div class="back">
-					<img src="Images/dharan.jpg">
-				</div>
-				<div class="left">
-					<img src="Images/third.jpg">
-				</div>
-			</div>
-		</div>
-	</div>
-	<script>
-		var closebtns = document.getElementsByClassName("close");
-		var i;
-
-		for (i = 0; i < closebtns.length; i++) {
-		  closebtns[i].addEventListener("click", function() {
-		    this.parentElement.style.display = 'none';
-		  });
-		}
-	</script>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="An interactive four-sided 3D photo gallery made with CSS and JavaScript."
+    >
+    <title>Orbit — 3D Image Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <span>ORBIT<span class="brand-dot">.</span></span>
+      </a>
+      <span class="mast-label">INTERACTIVE IMAGE STUDIO</span>
+      <span class="edition">CSS / 3D <span>01</span></span>
+    </header>
+    <main class="shell">
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span></span> EXPERIMENT 01 / DIGITAL GALLERY</p>
+          <h1>Images in <em>motion.</em></h1>
+          <p class="intro-copy">
+            Four photographs. One rotating canvas. Explore a different perspective with a fully
+            interactive 3D gallery.
+          </p>
+        </div>
+        <div class="intro-index">
+          <strong>04</strong>
+          <span>IMAGE FACES<br>360° OF MOTION</span>
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="viewer" aria-label="3D image viewer">
+          <div class="viewer-head">
+            <div>
+              <span class="status-dot"></span>
+              <span id="motionStatus">AUTO ROTATION</span>
+            </div>
+            <span class="viewer-tech">PERSPECTIVE / 3D</span>
+            <button
+              class="icon-button"
+              id="expand"
+              type="button"
+              aria-label="Expand viewer"
+              title="Expand viewer"
+            >⛶</button>
+          </div>
+          <div
+            class="stage"
+            id="stage"
+            tabindex="0"
+            aria-label="3D image box. Drag to rotate or use arrow keys."
+          >
+            <div class="stage-grid"></div>
+            <span class="axis axis-top">+ Y</span>
+            <span class="axis axis-side">X +</span>
+            <div class="orbit-ring ring-one"></div>
+            <div class="orbit-ring ring-two"></div>
+            <div class="cube-space">
+              <div class="cube" id="cube">
+                <div class="face front art-0">
+                  <span class="art-number">01</span>
+                  <span class="art-title">FORM / 01</span>
+                  <img alt="Photo 1" hidden>
+                </div>
+                <div class="face right art-1">
+                  <span class="art-number">02</span>
+                  <span class="art-title">FORM / 02</span>
+                  <img alt="Photo 2" hidden>
+                </div>
+                <div class="face back art-2">
+                  <span class="art-number">03</span>
+                  <span class="art-title">FORM / 03</span>
+                  <img alt="Photo 3" hidden>
+                </div>
+                <div class="face left art-3">
+                  <span class="art-number">04</span>
+                  <span class="art-title">FORM / 04</span>
+                  <img alt="Photo 4" hidden>
+                </div>
+                <div class="face top cap" aria-hidden="true"><span>O / 01</span></div>
+                <div class="face bottom cap" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="stage-shadow"></div>
+            <div class="stage-hint">
+              <span>↔</span> DRAG TO ROTATE <span class="hint-divider"></span> ← → KEYS
+            </div>
+          </div>
+          <div class="viewer-foot">
+            <div>
+              <small>VIEWING FACE</small>
+              <strong id="faceLabel">01 / 04</strong>
+            </div>
+            <div class="rotate-buttons">
+              <button type="button" id="prev" aria-label="Previous face" title="Previous face">
+                ←
+              </button>
+              <button
+                type="button"
+                id="play"
+                aria-label="Pause rotation"
+                title="Play or pause rotation"
+              >Ⅱ</button>
+              <button type="button" id="next" aria-label="Next face" title="Next face">
+                →
+              </button>
+            </div>
+            <button id="reset" type="button" class="reset">↺ <span>Reset view</span></button>
+          </div>
+        </section>
+        <aside class="panel">
+          <div class="panel-top">
+            <p class="eyebrow">01 / COLLECTION</p>
+            <h2>Photo faces</h2>
+            <p>Choose a face to bring it into view.</p>
+          </div>
+          <div class="thumbs" id="thumbs">
+            <button type="button" class="thumb active" data-index="0" aria-pressed="true">
+              <span class="thumb-art art-0"><img alt="" hidden><span>01</span></span>
+              <span class="thumb-info"><strong>Front</strong><small>Profile.jpg</small></span>
+              <span class="thumb-arrow">↗</span>
+            </button>
+            <button type="button" class="thumb" data-index="1" aria-pressed="false">
+              <span class="thumb-art art-1"><img alt="" hidden><span>02</span></span>
+              <span class="thumb-info"><strong>Right</strong><small>Rosu.jpg</small></span>
+              <span class="thumb-arrow">↗</span>
+            </button>
+            <button type="button" class="thumb" data-index="2" aria-pressed="false">
+              <span class="thumb-art art-2"><img alt="" hidden><span>03</span></span>
+              <span class="thumb-info"><strong>Back</strong><small>dharan.jpg</small></span>
+              <span class="thumb-arrow">↗</span>
+            </button>
+            <button type="button" class="thumb" data-index="3" aria-pressed="false">
+              <span class="thumb-art art-3"><img alt="" hidden><span>04</span></span>
+              <span class="thumb-info"><strong>Left</strong><small>third.jpg</small></span>
+              <span class="thumb-arrow">↗</span>
+            </button>
+          </div>
+          <div class="collection-actions">
+            <label class="upload-button" for="uploads">+ Add your photos</label>
+            <input
+              type="file"
+              id="uploads"
+              accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+              multiple
+              class="visually-hidden"
+            >
+            <button type="button" id="restore" class="text-button">Restore originals</button>
+          </div>
+          <p class="note" id="imageStatus" role="status">Loading original images…</p>
+          <div class="settings">
+            <p class="eyebrow">02 / MOTION</p>
+            <div class="setting-row">
+              <label for="speed">Rotation speed</label>
+              <output id="speedValue" for="speed">1×</output>
+            </div>
+            <input id="speed" type="range" min="0.25" max="2" step="0.25" value="1">
+            <div class="range-labels"><span>Slow</span><span>Fast</span></div>
+            <div class="setting-row tilt-row">
+              <label for="tilt">Viewing tilt</label>
+              <output id="tiltValue" for="tilt">12°</output>
+            </div>
+            <input id="tilt" type="range" min="-35" max="35" step="1" value="12">
+            <div class="range-labels"><span>Below</span><span>Above</span></div>
+          </div>
+        </aside>
+      </div>
+      <footer class="footer">
+        <span><strong>ORBIT.</strong> / A CSS 3D EXPERIMENT</span>
+        <span>NO LIBRARIES. JUST THE WEB.</span>
+        <span>DESIGNED BY ROSHAN KHATIWADA</span>
+      </footer>
+    </main>
+  </body>
 </html>
