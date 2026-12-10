@@ -15,10 +15,10 @@ Open `index.html` in a modern browser or use VS Code Live Server. No PHP, databa
 
 Keep your four original photographs in `images/` beside `index.html`:
 
-- `Profile.jpg`
-- `Rosu.jpg`
-- `dharan.jpg`
-- `third.jpg`
+- `Image1.jpg`
+- `Image2.jpg`
+- `Image3.jpg`
+- `Image4.jpg`
 
 The original uppercase `Images/` folder is also supported. Filenames are case-sensitive on most web hosts. Missing images show abstract sample artwork. Use **Add your photos** to replace the selected face with one photo, or the first four faces with multiple photos. Changes are temporary, local to the current browser session and are not uploaded or saved. Use **Restore originals** to return to the project files.
 
